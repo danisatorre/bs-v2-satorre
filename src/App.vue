@@ -1,6 +1,7 @@
 <script setup>
 import { computed, ref } from 'vue'
 import Buscador from './components/Buscador.vue'
+import Carrito from './components/Carrito.vue'
 import ListaLibros from './components/ListaLibros.vue'
 import libros from './data/libros.json'
 
@@ -42,13 +43,31 @@ function anadirAlCarrito(libro) {
     carrito.value.push({ id: libro.id, titulo: libro.titulo, precio: libro.precio, cantidad: 1 })
   }
 }
+
+function cambiarCantidad(id, cambio) {
+  const linea = carrito.value.find((l) => l.id === id)
+  linea.cantidad += cambio
+  if (linea.cantidad <= 0) quitarDelCarrito(id)
+}
+
+function quitarDelCarrito(id) {
+  carrito.value = carrito.value.filter((l) => l.id !== id)
+}
 </script>
 
 <template>
   <nav class="navbar bg-dark sticky-top" data-bs-theme="dark">
     <div class="container">
       <span class="navbar-brand mb-0 h1">Librería Satorre</span>
-      <span class="text-white">Carrito: {{ unidades }}</span>
+      <button
+        type="button"
+        class="btn btn-outline-light"
+        data-bs-toggle="offcanvas"
+        data-bs-target="#carrito"
+        aria-controls="carrito"
+      >
+        Carrito <span class="badge text-bg-warning">{{ unidades }}</span>
+      </button>
     </div>
   </nav>
 
@@ -65,4 +84,6 @@ function anadirAlCarrito(libro) {
     </p>
     <ListaLibros :libros="librosFiltrados" @anadir="anadirAlCarrito" />
   </main>
+
+  <Carrito :lineas="carrito" @cambiar="cambiarCantidad" @quitar="quitarDelCarrito" />
 </template>
