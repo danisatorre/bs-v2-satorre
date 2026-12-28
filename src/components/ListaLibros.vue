@@ -4,6 +4,7 @@ import TarjetaLibro from './TarjetaLibro.vue'
 defineProps({
   libros: { type: Array, required: true },
 })
+defineEmits(['anadir'])
 </script>
 
 <template>
@@ -12,7 +13,7 @@ defineProps({
   </div>
   <div v-else class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-4">
     <div v-for="libro in libros" :key="libro.id" class="col">
-      <TarjetaLibro :libro="libro" />
+      <TarjetaLibro :libro="libro" @anadir="$emit('anadir', libro)" />
     </div>
   </div>
 </template>

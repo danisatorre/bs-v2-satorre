@@ -7,6 +7,7 @@ import libros from './data/libros.json'
 const busqueda = ref('')
 const genero = ref('')
 const orden = ref('')
+const carrito = ref([])
 
 // Eliminar los generos repetidos
 const generos = [...new Set(libros.map((libro) => libro.genero))].sort()
@@ -25,16 +26,29 @@ const librosFiltrados = computed(() => {
     const coincideGenero = genero.value === '' || libro.genero === genero.value
     return coincideTexto && coincideGenero
   })
+  // filter ya devuelve un array nuevo, así que sort no toca el catálogo original
   if (orden.value === 'asc') resultado.sort((a, b) => a.precio - b.precio)
   if (orden.value === 'desc') resultado.sort((a, b) => b.precio - a.precio)
   return resultado
 })
+
+const unidades = computed(() => carrito.value.reduce((suma, linea) => suma + linea.cantidad, 0))
+
+function anadirAlCarrito(libro) {
+  const linea = carrito.value.find((l) => l.id === libro.id)
+  if (linea) {
+    linea.cantidad++
+  } else {
+    carrito.value.push({ id: libro.id, titulo: libro.titulo, precio: libro.precio, cantidad: 1 })
+  }
+}
 </script>
 
 <template>
-  <nav class="navbar bg-dark" data-bs-theme="dark">
+  <nav class="navbar bg-dark sticky-top" data-bs-theme="dark">
     <div class="container">
       <span class="navbar-brand mb-0 h1">Librería Satorre</span>
+      <span class="text-white">Carrito: {{ unidades }}</span>
     </div>
   </nav>
 
@@ -49,6 +63,6 @@ const librosFiltrados = computed(() => {
     <p class="text-body-secondary" aria-live="polite">
       {{ librosFiltrados.length }} {{ librosFiltrados.length === 1 ? 'libro' : 'libros' }}
     </p>
-    <ListaLibros :libros="librosFiltrados" />
+    <ListaLibros :libros="librosFiltrados" @anadir="anadirAlCarrito" />
   </main>
 </template>
