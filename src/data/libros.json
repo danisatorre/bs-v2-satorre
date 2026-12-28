@@ -1,0 +1,16 @@
+[
+  {"id": 1, "titulo": "Don Quijote de la Mancha", "autor": "Miguel de Cervantes", "genero": "Clásico", "anyo": 1605, "precio": 18.9, "color": "#7a3e2b"},
+  {"id": 2, "titulo": "La casa de Bernarda Alba", "autor": "Federico García Lorca", "genero": "Teatro", "anyo": 1945, "precio": 9.5, "color": "#2f2f3a"},
+  {"id": 3, "titulo": "1984", "autor": "George Orwell", "genero": "Ciencia ficción", "anyo": 1949, "precio": 12.95, "color": "#9b2226"},
+  {"id": 4, "titulo": "Fahrenheit 451", "autor": "Ray Bradbury", "genero": "Ciencia ficción", "anyo": 1953, "precio": 11.9, "color": "#bb4a02"},
+  {"id": 5, "titulo": "Dune", "autor": "Frank Herbert", "genero": "Ciencia ficción", "anyo": 1965, "precio": 21.9, "color": "#9a5b13"},
+  {"id": 6, "titulo": "El hobbit", "autor": "J. R. R. Tolkien", "genero": "Fantasía", "anyo": 1937, "precio": 14.95, "color": "#386641"},
+  {"id": 7, "titulo": "Harry Potter y la piedra filosofal", "autor": "J. K. Rowling", "genero": "Fantasía", "anyo": 1997, "precio": 17, "color": "#5a189a"},
+  {"id": 8, "titulo": "El nombre del viento", "autor": "Patrick Rothfuss", "genero": "Fantasía", "anyo": 2007, "precio": 24.9, "color": "#1d4e6b"},
+  {"id": 9, "titulo": "Asesinato en el Orient Express", "autor": "Agatha Christie", "genero": "Misterio", "anyo": 1934, "precio": 10.95, "color": "#1b4965"},
+  {"id": 10, "titulo": "La sombra del viento", "autor": "Carlos Ruiz Zafón", "genero": "Misterio", "anyo": 2001, "precio": 13.95, "color": "#44403c"},
+  {"id": 11, "titulo": "El nombre de la rosa", "autor": "Umberto Eco", "genero": "Misterio", "anyo": 1980, "precio": 15.9, "color": "#6a040f"},
+  {"id": 12, "titulo": "Cien años de soledad", "autor": "Gabriel García Márquez", "genero": "Clásico", "anyo": 1967, "precio": 16.5, "color": "#0f766e"},
+  {"id": 13, "titulo": "Orgullo y prejuicio", "autor": "Jane Austen", "genero": "Clásico", "anyo": 1813, "precio": 11.5, "color": "#9d3c64"},
+  {"id": 14, "titulo": "Luces de bohemia", "autor": "Ramón María del Valle-Inclán", "genero": "Teatro", "anyo": 1924, "precio": 8.95, "color": "#334e68"}
+]

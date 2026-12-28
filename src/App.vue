@@ -1,4 +1,6 @@
 <script setup>
+import ListaLibros from './components/ListaLibros.vue'
+import libros from './data/libros.json'
 </script>
 
 <template>
@@ -10,6 +12,6 @@
 
   <main class="container py-4">
     <h1 class="h3 mb-3">Catálogo</h1>
-    <p class="text-body-secondary">Aquí irán los libros.</p>
+    <ListaLibros :libros="libros" />
   </main>
 </template>
