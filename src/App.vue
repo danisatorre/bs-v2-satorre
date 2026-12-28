@@ -3,13 +3,17 @@ import { computed, ref, watch } from 'vue'
 import Buscador from './components/Buscador.vue'
 import Carrito from './components/Carrito.vue'
 import ListaLibros from './components/ListaLibros.vue'
+import Paginacion from './components/Paginacion.vue'
 import libros from './data/libros.json'
 import { cargarCarrito, guardarCarrito } from './utils/almacen.js'
+
+const LIBROS_POR_PAGINA = 6
 
 const busqueda = ref('')
 const genero = ref('')
 const orden = ref('')
 const carrito = ref(cargarCarrito())
+const pagina = ref(1)
 
 // Eliminar los generos repetidos
 const generos = [...new Set(libros.map((libro) => libro.genero))].sort()
@@ -31,6 +35,17 @@ const librosFiltrados = computed(() => {
   if (orden.value === 'asc') resultado.sort((a, b) => a.precio - b.precio)
   if (orden.value === 'desc') resultado.sort((a, b) => b.precio - a.precio)
   return resultado
+})
+
+const totalPaginas = computed(() => Math.ceil(librosFiltrados.value.length / LIBROS_POR_PAGINA))
+const librosPagina = computed(() => {
+  const inicio = (pagina.value - 1) * LIBROS_POR_PAGINA
+  return librosFiltrados.value.slice(inicio, inicio + LIBROS_POR_PAGINA)
+})
+
+// Al cambiar un filtro se vuelve a la primera página
+watch([busqueda, genero, orden], () => {
+  pagina.value = 1
 })
 
 const unidades = computed(() => carrito.value.reduce((suma, linea) => suma + linea.cantidad, 0))
@@ -85,7 +100,8 @@ watch(carrito, guardarCarrito, { deep: true })
     <p class="text-body-secondary" aria-live="polite">
       {{ librosFiltrados.length }} {{ librosFiltrados.length === 1 ? 'libro' : 'libros' }}
     </p>
-    <ListaLibros :libros="librosFiltrados" @anadir="anadirAlCarrito" />
+    <ListaLibros :libros="librosPagina" @anadir="anadirAlCarrito" />
+    <Paginacion v-if="totalPaginas > 1" v-model:pagina="pagina" :total="totalPaginas" />
   </main>
 
   <Carrito :lineas="carrito" @cambiar="cambiarCantidad" @quitar="quitarDelCarrito" />
