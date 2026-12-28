@@ -1,14 +1,15 @@
 <script setup>
-import { computed, ref } from 'vue'
+import { computed, ref, watch } from 'vue'
 import Buscador from './components/Buscador.vue'
 import Carrito from './components/Carrito.vue'
 import ListaLibros from './components/ListaLibros.vue'
 import libros from './data/libros.json'
+import { cargarCarrito, guardarCarrito } from './utils/almacen.js'
 
 const busqueda = ref('')
 const genero = ref('')
 const orden = ref('')
-const carrito = ref([])
+const carrito = ref(cargarCarrito())
 
 // Eliminar los generos repetidos
 const generos = [...new Set(libros.map((libro) => libro.genero))].sort()
@@ -27,7 +28,6 @@ const librosFiltrados = computed(() => {
     const coincideGenero = genero.value === '' || libro.genero === genero.value
     return coincideTexto && coincideGenero
   })
-  // filter ya devuelve un array nuevo, así que sort no toca el catálogo original
   if (orden.value === 'asc') resultado.sort((a, b) => a.precio - b.precio)
   if (orden.value === 'desc') resultado.sort((a, b) => b.precio - a.precio)
   return resultado
@@ -53,6 +53,9 @@ function cambiarCantidad(id, cambio) {
 function quitarDelCarrito(id) {
   carrito.value = carrito.value.filter((l) => l.id !== id)
 }
+
+// Detectar cambios de cantidad dentro de cada línea
+watch(carrito, guardarCarrito, { deep: true })
 </script>
 
 <template>
