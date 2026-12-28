@@ -7,7 +7,10 @@ defineProps({
 </script>
 
 <template>
-  <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-4">
+  <div v-if="libros.length === 0" class="alert alert-info text-center" role="status">
+    No hay resultados
+  </div>
+  <div v-else class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-4">
     <div v-for="libro in libros" :key="libro.id" class="col">
       <TarjetaLibro :libro="libro" />
     </div>

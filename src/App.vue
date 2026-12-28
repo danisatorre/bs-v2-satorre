@@ -8,6 +8,7 @@ const busqueda = ref('')
 const genero = ref('')
 const orden = ref('')
 
+// Eliminar los generos repetidos
 const generos = [...new Set(libros.map((libro) => libro.genero))].sort()
 
 // Quitar acentos y pasar todo a minúsculas
@@ -24,7 +25,6 @@ const librosFiltrados = computed(() => {
     const coincideGenero = genero.value === '' || libro.genero === genero.value
     return coincideTexto && coincideGenero
   })
-  // filter ya devuelve un array nuevo, así que sort no toca el catálogo original
   if (orden.value === 'asc') resultado.sort((a, b) => a.precio - b.precio)
   if (orden.value === 'desc') resultado.sort((a, b) => b.precio - a.precio)
   return resultado
@@ -46,6 +46,9 @@ const librosFiltrados = computed(() => {
       v-model:orden="orden"
       :generos="generos"
     />
+    <p class="text-body-secondary" aria-live="polite">
+      {{ librosFiltrados.length }} {{ librosFiltrados.length === 1 ? 'libro' : 'libros' }}
+    </p>
     <ListaLibros :libros="librosFiltrados" />
   </main>
 </template>
