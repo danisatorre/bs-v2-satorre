@@ -5,6 +5,10 @@ import ListaLibros from './components/ListaLibros.vue'
 import libros from './data/libros.json'
 
 const busqueda = ref('')
+const genero = ref('')
+const orden = ref('')
+
+const generos = [...new Set(libros.map((libro) => libro.genero))].sort()
 
 // Quitar acentos y pasar todo a minúsculas
 function normalizar(texto) {
@@ -14,9 +18,16 @@ function normalizar(texto) {
 // Recalcular cuando cambia la búsqueda
 const librosFiltrados = computed(() => {
   const texto = normalizar(busqueda.value.trim())
-  return libros.filter(
-    (libro) => normalizar(libro.titulo).includes(texto) || normalizar(libro.autor).includes(texto),
-  )
+  const resultado = libros.filter((libro) => {
+    const coincideTexto =
+      normalizar(libro.titulo).includes(texto) || normalizar(libro.autor).includes(texto)
+    const coincideGenero = genero.value === '' || libro.genero === genero.value
+    return coincideTexto && coincideGenero
+  })
+  // filter ya devuelve un array nuevo, así que sort no toca el catálogo original
+  if (orden.value === 'asc') resultado.sort((a, b) => a.precio - b.precio)
+  if (orden.value === 'desc') resultado.sort((a, b) => b.precio - a.precio)
+  return resultado
 })
 </script>
 
@@ -29,7 +40,12 @@ const librosFiltrados = computed(() => {
 
   <main class="container py-4">
     <h1 class="h3 mb-3">Catálogo</h1>
-    <Buscador v-model:busqueda="busqueda" />
+    <Buscador
+      v-model:busqueda="busqueda"
+      v-model:genero="genero"
+      v-model:orden="orden"
+      :generos="generos"
+    />
     <ListaLibros :libros="librosFiltrados" />
   </main>
 </template>
