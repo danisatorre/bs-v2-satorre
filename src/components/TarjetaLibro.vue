@@ -9,6 +9,10 @@ defineEmits(['anadir'])
 
 <template>
   <article class="card h-100 shadow-sm">
+    <div class="portada card-img-top" :style="{ backgroundColor: libro.color }" aria-hidden="true">
+      <span class="portada-titulo">{{ libro.titulo }}</span>
+      <span class="portada-autor">{{ libro.autor }}</span>
+    </div>
     <div class="card-body d-flex flex-column">
       <span class="badge text-bg-secondary align-self-start mb-2">{{ libro.genero }}</span>
       <h2 class="card-title h5 mb-1">{{ libro.titulo }}</h2>
@@ -22,3 +26,27 @@ defineEmits(['anadir'])
     </div>
   </article>
 </template>
+
+<style scoped>
+.portada {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 11rem;
+  padding: 1.25rem;
+  color: #fff;
+  /* Franja oscura a la izquierda que imita el lomo */
+  box-shadow: inset 0.6rem 0 0 rgb(0 0 0 / 25%);
+  padding-left: 1.75rem;
+}
+
+.portada-titulo {
+  font-family: Georgia, serif;
+  font-size: 1.4rem;
+  line-height: 1.2;
+}
+
+.portada-autor {
+  font-size: 0.85rem;
+}
+</style>
